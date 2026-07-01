@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard — AI Phishing Detector</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <div class="shield-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" 
+                  fill="url(#shieldGrad)" stroke="none"/>
+            <path d="M10 15.5L7.5 13L6.09 14.41L10 18.33L18 10.33L16.59 8.92L10 15.5Z" 
+                  fill="white" opacity="0.9"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="3" y1="2" x2="21" y2="24">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>PhishGuard</h1>
+          <span class="header-subtitle">AI Phishing Detector</span>
+        </div>
+      </div>
+      <div class="header-status" id="apiStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Current URL Display -->
+    <div class="url-card" id="urlCard">
+      <div class="url-label">Current Page</div>
+      <div class="url-text" id="currentUrl">Loading...</div>
+    </div>
+
+    <!-- Scan Button -->
+    <button class="scan-btn" id="scanBtn">
+      <svg class="scan-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-1-5v-6l5 3-5 3z" fill="currentColor"/>
+      </svg>
+      <span id="scanBtnText">Scan This Page</span>
+    </button>
+
+    <!-- Loading Indicator -->
+    <div class="loading-container" id="loadingContainer" style="display: none;">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Analyzing URL with AI...</p>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-card" id="resultCard" style="display: none;">
+      <div class="result-header">
+        <div class="result-icon-container" id="resultIconContainer">
+          <!-- Icon injected by JS -->
+        </div>
+        <div class="result-info">
+          <h2 class="result-title" id="resultTitle">—</h2>
+          <p class="result-subtitle" id="resultSubtitle">—</p>
+        </div>
+      </div>
+
+      <!-- Confidence Meter -->
+      <div class="confidence-section">
+        <div class="confidence-header">
+          <span class="confidence-label">Confidence</span>
+          <span class="confidence-value" id="confidenceValue">0%</span>
+        </div>
+        <div class="confidence-bar-track">
+          <div class="confidence-bar-fill" id="confidenceBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Risk Level -->
+      <div class="risk-badge-container">
+        <span class="risk-badge" id="riskBadge">—</span>
+      </div>
+
+      <!-- Feature Details (Collapsible) -->
+      <details class="features-details">
+        <summary class="features-summary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+          Feature Analysis
+        </summary>
+        <div class="features-grid" id="featuresGrid">
+          <!-- Populated by JS -->
+        </div>
+      </details>
+    </div>
+
+    <!-- Error Card -->
+    <div class="error-card" id="errorCard" style="display: none;">
+      <div class="error-icon">⚠️</div>
+      <p class="error-message" id="errorMessage">An error occurred</p>
+      <button class="retry-btn" id="retryBtn">Try Again</button>
+    </div>
+
+    <!-- Scan History -->
+    <div class="history-section" id="historySection">
+      <div class="history-header">
+        <h3 class="history-title">Recent Scans</h3>
+        <button class="clear-history-btn" id="clearHistoryBtn" title="Clear history">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="history-empty">No scans yet</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>PhishGuard v1.0</span>
+      <span class="footer-dot">•</span>
+      <span>Powered by ML</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
